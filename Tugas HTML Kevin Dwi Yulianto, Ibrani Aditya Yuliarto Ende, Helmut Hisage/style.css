@@ -1,0 +1,418 @@
+/* ========================================
+   RESET GLOBAL
+   ======================================== */
+/* Reset default browser styling agar konsisten di semua browser */
+* {
+  margin: 0; /* Hapus margin default */
+  padding: 0; /* Hapus padding default */
+  box-sizing: border-box; /* Padding & border tidak menambah total lebar/tinggi elemen */
+}
+
+/* Atur tinggi penuh untuk html dan body */
+html,
+body {
+  height: 100%; /* Tinggi 100% viewport */
+  scroll-behavior: smooth; /* Scroll halus saat navigasi antar section */
+}
+
+/* Styling dasar untuk body */
+body {
+  font-family: "Open Sans", sans-serif; /* Font utama yang mudah dibaca */
+  background: #f7f7f7; /* Background abu-abu terang */
+  color: #333; /* Warna teks abu gelap */
+  line-height: 1.6; /* Jarak antar baris untuk keterbacaan optimal */
+}
+
+/* ========================================
+   NAVBAR / HEADER
+   ======================================== */
+/* Container header dengan efek gradient */
+header {
+  background: linear-gradient(
+    90deg,
+    #025492,
+    #0000ff
+  ); /* Gradasi biru dari kiri ke kanan */
+  padding: 15px 20px; /* Ruang dalam atas-bawah 15px, kiri-kanan 20px */
+  position: sticky; /* Header tetap di atas saat scroll */
+  top: 0; /* Posisi tetap di paling atas */
+  z-index: 1000; /* Layer tinggi agar tidak tertutup elemen lain */
+}
+
+/* Navigation bar layout */
+nav {
+  display: flex; /* Flexbox untuk layout horizontal */
+  justify-content: space-between; /* Logo kiri, menu kanan */
+  align-items: center; /* Vertikal center */
+  color: #fff; /* Warna teks putih */
+}
+
+/* Judul/logo website */
+nav h1 {
+  font-size: 24px; /* Ukuran font judul */
+  font-family: "Montserrat", sans-serif; /* Font tegas untuk heading */
+}
+
+/* Daftar menu navigasi */
+nav ul {
+  list-style: none; /* Hilangkan bullet point */
+  display: flex; /* Layout horizontal */
+  gap: 20px; /* Jarak antar item menu */
+}
+
+/* Link menu navigasi */
+nav a {
+  color: #fff; /* Warna teks putih */
+  text-decoration: none; /* Hilangkan garis bawah */
+  font-weight: 600; /* Teks semi-bold */
+  transition: 0.3s; /* Transisi smooth untuk hover effect */
+}
+
+/* Efek hover pada link navigasi */
+nav a:hover {
+  color: #f8cf40; /* Berubah jadi warna emas saat di-hover */
+}
+
+/* ========================================
+   HAMBURGER MENU (Mobile)
+   ======================================== */
+/* Icon hamburger untuk menu mobile */
+.hamburger {
+  display: none; /* Disembunyikan di layar besar */
+  font-size: 24px; /* Ukuran icon */
+  cursor: pointer; /* Tanda bisa diklik */
+  color: #fff; /* Warna putih */
+}
+
+/* ========================================
+   SECTION PROFIL
+   ======================================== */
+/* Section profil dengan background biru muda */
+#profil {
+  background: #31b4f2; /* Warna biru cerah */
+  padding: 80px 20px 100px; /* Padding: atas 80px, samping 20px, bawah 100px */
+}
+
+/* Container layout profil */
+.profil-container {
+  display: flex; /* Flexbox untuk layout */
+  justify-content: space-between; /* Teks kiri, gambar kanan */
+  align-items: center; /* Vertikal center */
+  gap: 40px; /* Jarak antara teks dan gambar */
+  flex-wrap: wrap; /* Bisa wrap ke baris baru di layar kecil */
+}
+
+/* Area teks profil */
+.profil-text {
+  flex: 1; /* Ambil 50% ruang yang tersedia */
+}
+
+/* Judul di section profil */
+.profil-text h1 {
+  color: #025492; /* Warna biru tua */
+  font-size: 30px; /* Ukuran font besar */
+  margin-bottom: 15px; /* Jarak ke paragraf di bawah */
+  font-family: "Montserrat", sans-serif; /* Font heading */
+}
+
+/* Paragraf teks profil */
+.profil-text p {
+  margin-bottom: 20px; /* Jarak antar paragraf */
+  font-size: 18px; /* Ukuran font nyaman dibaca */
+  line-height: 1.6; /* Jarak baris optimal */
+}
+
+/* Tombol CTA (Call to Action) di profil */
+.profil-text button {
+  background: #f8cf40; /* Background kuning emas */
+  color: #025492; /* Teks biru tua */
+  border: none; /* Tanpa border */
+  padding: 12px 24px; /* Padding dalam tombol */
+  font-size: 16px; /* Ukuran teks */
+  border-radius: 8px; /* Sudut membulat */
+  cursor: pointer; /* Tanda bisa diklik */
+  transition: all 0.3s; /* Transisi smooth untuk semua perubahan */
+  font-weight: bold; /* Teks tebal */
+}
+
+/* Efek hover pada tombol profil */
+.profil-text button:hover {
+  background: #ffd700; /* Warna kuning lebih terang saat hover */
+  transform: scale(1.05); /* Membesar 5% */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Bayangan untuk efek depth */
+  -webkit-transform: scale(1.05); /* Prefix untuk Safari */
+  -moz-transform: scale(1.05); /* Prefix untuk Firefox */
+  -ms-transform: scale(1.05); /* Prefix untuk IE */
+  -o-transform: scale(1.05); /* Prefix untuk Opera */
+}
+
+/* Container gambar profil */
+.profil-img {
+  flex: 1; /* Ambil 50% ruang yang tersedia */
+  text-align: center; /* Gambar di tengah */
+}
+
+/* Styling gambar profil */
+.profil-img img {
+  max-width: 900px; /* Lebar maksimal */
+  width: 100%; /* Responsif terhadap container */
+  height: auto; /* Tinggi menyesuaikan proporsi */
+  border-radius: 50%; /* Membentuk lingkaran sempurna */
+  object-fit: cover; /* Crop gambar agar memenuhi area tanpa distorsi */
+  background: transparent; /* Background transparan */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2); /* Bayangan lembut */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transisi smooth */
+  -webkit-transition: transform 0.3s ease, box-shadow 0.3s ease; /* Safari */
+  -moz-transition: transform 0.3s ease, box-shadow 0.3s ease; /* Firefox */
+  -ms-transition: transform 0.3s ease, box-shadow 0.3s ease; /* IE */
+  -o-transition: transform 0.3s ease, box-shadow 0.3s ease; /* Opera */
+}
+
+/* Efek hover pada gambar profil */
+.profil-img img:hover {
+  transform: translateY(-10px) scale(1.05); /* Naik 10px dan membesar 5% */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3); /* Bayangan lebih gelap */
+  -webkit-transform: translateY(-10px) scale(1.05); /* Safari */
+  -moz-transform: translateY(-10px) scale(1.05); /* Firefox */
+  -ms-transform: translateY(-10px) scale(1.05); /* IE */
+  -o-transform: translateY(-10px) scale(1.05); /* Opera */
+}
+
+/* ========================================
+   SECTION HOBI
+   ======================================== */
+/* Section untuk menampilkan hobi dengan card */
+#hobi {
+  padding: 100px 20px; /* Padding besar atas-bawah, kecil kiri-kanan */
+  background: #fff; /* Background putih */
+  text-align: center; /* Semua konten di tengah */
+}
+
+/* Judul section hobi */
+#hobi h2 {
+  margin-bottom: 30px; /* Jarak ke card di bawah */
+  color: #025492; /* Warna biru tua */
+  font-family: "Montserrat", sans-serif; /* Font heading */
+}
+
+/* Container untuk semua card hobi */
+.card-container {
+  display: flex; /* Flexbox layout */
+  justify-content: center; /* Card di tengah */
+  flex-wrap: wrap; /* Card bisa wrap ke baris baru */
+  gap: 20px; /* Jarak antar card */
+}
+
+/* Styling individual card */
+.card {
+  background: white; /* Background putih */
+  border-radius: 12px; /* Sudut membulat */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* Bayangan soft */
+  padding: 15px; /* Ruang dalam card */
+  width: 280px; /* Lebar tetap card */
+  cursor: pointer; /* Tanda bisa diklik */
+  transition: 0.3s ease; /* Transisi smooth */
+}
+
+/* Efek hover pada card */
+.card:hover {
+  transform: translateY(-5px) scale(1.02); /* Naik sedikit dan membesar */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Bayangan lebih dalam */
+}
+
+/* Gambar dalam card */
+.card img {
+  border-radius: 8px; /* Sudut membulat */
+  margin-bottom: 10px; /* Jarak ke teks di bawah */
+  width: 100%; /* Memenuhi lebar card */
+}
+
+/* Judul card hobi */
+.card h3 {
+  color: #0000ff; /* Warna biru terang */
+  margin-bottom: 8px; /* Jarak ke teks berikutnya */
+  font-family: "Montserrat", sans-serif; /* Font heading */
+}
+
+/* Link "Lihat Selengkapnya" di card */
+.card .lihat {
+  display: inline-block; /* Block tapi tetap inline */
+  margin-top: 8px; /* Jarak dari elemen atas */
+  color: #025492; /* Warna biru tua */
+  font-weight: bold; /* Teks tebal */
+  font-size: 14px; /* Ukuran kecil */
+}
+
+/* ========================================
+   MODAL POPUP
+   ======================================== */
+/* Container modal overlay */
+.modal {
+  display: none; /* Tersembunyi secara default */
+  position: fixed; /* Posisi tetap di viewport */
+  z-index: 2000; /* Layer paling atas */
+  left: 0; /* Dari kiri layar */
+  top: 0; /* Dari atas layar */
+  width: 100%; /* Lebar penuh layar */
+  height: 100%; /* Tinggi penuh layar */
+  background: rgba(0, 0, 0, 0.7); /* Overlay hitam semi-transparan */
+  justify-content: center; /* Konten di tengah horizontal */
+  align-items: center; /* Konten di tengah vertikal */
+}
+
+/* Konten dalam modal */
+.modal-content {
+  background: white; /* Background putih */
+  border-radius: 12px; /* Sudut membulat */
+  padding: 20px; /* Ruang dalam */
+  width: 90%; /* Lebar 90% dari layar */
+  max-width: 500px; /* Maksimal 500px */
+  text-align: center; /* Konten di tengah */
+  position: relative; /* Untuk posisi tombol close */
+}
+
+/* Gambar dalam modal */
+.modal-content img {
+  max-width: 100%; /* Tidak melebihi container */
+  border-radius: 10px; /* Sudut membulat */
+  margin-bottom: 15px; /* Jarak ke teks di bawah */
+}
+
+/* Tombol close (X) modal */
+.close {
+  position: absolute; /* Posisi absolut dalam modal-content */
+  top: 10px; /* 10px dari atas */
+  right: 15px; /* 15px dari kanan */
+  font-size: 22px; /* Ukuran besar */
+  cursor: pointer; /* Tanda bisa diklik */
+  color: #333; /* Warna abu gelap */
+}
+
+/* Efek hover pada tombol close */
+.close:hover {
+  color: red; /* Berubah merah saat di-hover */
+}
+
+/* ========================================
+   SECTION KONTAK
+   ======================================== */
+/* Section kontak dengan background biru */
+#kontak {
+  padding: 100px 20px; /* Padding besar atas-bawah */
+  background: #31b4f2; /* Background biru cerah */
+  text-align: center; /* Konten di tengah */
+}
+
+/* Judul section kontak */
+#kontak h2 {
+  margin-bottom: 15px; /* Jarak ke form */
+  color: #025492; /* Warna biru tua */
+  font-family: "Montserrat", sans-serif; /* Font heading */
+}
+
+/* Form kontak */
+form {
+  margin: 20px auto; /* Margin atas-bawah 20px, auto kiri-kanan untuk center */
+  max-width: 400px; /* Lebar maksimal form */
+  display: flex; /* Flexbox layout */
+  flex-direction: column; /* Susunan vertikal */
+  gap: 15px; /* Jarak antar input field */
+}
+
+/* Input text dan textarea dalam form */
+form input,
+form textarea {
+  padding: 12px; /* Ruang dalam input */
+  border-radius: 8px; /* Sudut membulat */
+  border: 1px solid #ccc; /* Border abu-abu tipis */
+  font-size: 16px; /* Ukuran font */
+}
+
+/* Tombol submit form */
+form button {
+  background: #025492; /* Background biru tua */
+  color: #fff; /* Teks putih */
+  border: none; /* Tanpa border */
+  padding: 12px; /* Ruang dalam tombol */
+  border-radius: 8px; /* Sudut membulat */
+  cursor: pointer; /* Tanda bisa diklik */
+  transition: all 0.3s; /* Transisi smooth */
+  font-weight: bold; /* Teks tebal */
+}
+
+/* Efek hover pada tombol submit */
+form button:hover {
+  background: #0000ff; /* Berubah jadi biru lebih terang */
+}
+
+/* Container link media sosial */
+.social-links {
+  display: flex; /* Flexbox layout */
+  justify-content: center; /* Icon di tengah */
+  gap: 20px; /* Jarak antar icon */
+  margin-top: 25px; /* Jarak dari form */
+}
+
+/* Icon media sosial */
+.social-links a {
+  font-size: 28px; /* Ukuran icon besar */
+  color: #025492; /* Warna biru tua */
+  transition: 0.3s ease; /* Transisi smooth */
+}
+
+/* Efek hover pada icon sosial media */
+.social-links a:hover {
+  color: #f8cf40; /* Berubah kuning emas */
+  transform: scale(1.2); /* Membesar 20% */
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+/* Footer di bagian bawah halaman */
+footer {
+  background: #025492; /* Background biru tua */
+  color: white; /* Teks putih */
+  text-align: center; /* Konten di tengah */
+  padding: 15px; /* Ruang dalam */
+}
+
+/* ========================================
+   RESPONSIVE DESIGN (Mobile)
+   ======================================== */
+/* Media query untuk layar tablet dan mobile (lebar maks 768px) */
+@media (max-width: 768px) {
+  /* Layout profil di mobile */
+  .profil-container {
+    flex-direction: column-reverse; /* Gambar di bawah, teks di atas */
+    text-align: center; /* Semua konten di tengah */
+  }
+
+  /* Menu navigasi di mobile */
+  nav ul {
+    position: absolute; /* Keluar dari flow normal */
+    top: 55px; /* Di bawah navbar */
+    right: 0; /* Dari kanan */
+    background: #025492; /* Background biru tua */
+    flex-direction: column; /* Susunan vertikal */
+    width: 100%; /* Lebar penuh */
+    display: none; /* Tersembunyi secara default */
+    padding: 15px 0; /* Padding atas-bawah */
+  }
+
+  /* Menu navigasi saat aktif/dibuka */
+  nav ul.active {
+    display: flex; /* Tampilkan menu */
+  }
+
+  /* Item menu di mobile */
+  nav ul li {
+    margin: 10px 0; /* Jarak vertikal antar item */
+    text-align: center; /* Teks di tengah */
+  }
+
+  /* Tampilkan icon hamburger di mobile */
+  .hamburger {
+    display: block; /* Muncul di layar kecil */
+  }
+}

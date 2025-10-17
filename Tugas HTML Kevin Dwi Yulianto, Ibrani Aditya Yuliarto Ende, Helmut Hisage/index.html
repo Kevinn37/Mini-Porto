@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Portofolio</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon untuk favicon browser -->
+    <link
+      rel="shortcut icon"
+      href="https://images.icon-icons.com/1001/PNG/512/ilustracoes_04-12_icon-icons.com_75471.png"
+      type="image/x-icon"
+    />
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Font Awesome untuk ikon -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <!-- onload untuk menampilkan pesan sambutan -->
+  <body onload="welcomeMessage()">
+    <!-- Navbar -->
+    <header>
+      <nav>
+        <h1>MiniPorto</h1>
+
+        <!--  tombol hamburger -->
+        <div class="hamburger">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <ul>
+          <!-- Menu navigasi ke setiap section -->
+          <li><a href="#profil">Profil</a></li>
+          <li><a href="#hobi">Hobi</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Bagian Profil -->
+      <section id="profil">
+        <div class="profil-container" data-aos="fade-up">
+          <div class="profil-text">
+            <h1>Halo, selamat datang di Mini Portofolio kami 👋</h1>
+            <p id="paragraf">
+              Halo! Kami berdua di sini ingin berbagi sedikit tentang diri kami.
+              Ini adalah mini portfolio yang merangkum passion dan hobi yang
+              kami jalani bersama - dari dunia coding yang penuh kreativitas,
+              aksi seru di lapangan basket, hingga momen santai saat memancing.
+            </p>
+            <!-- Tombol untuk mengubah teks paragraf -->
+            <button onclick="ubahTeks()">Ubah Pesan</button>
+          </div>
+          <!-- Gambar profil -->
+          <div class="profil-img" data-aos="zoom-in-left">
+            <img src="images/profil.png" alt="Foto Profil" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian Hobi -->
+      <section id="hobi" data-aos="fade-up">
+        <h2>Hobi Kami 🎯</h2>
+        <div class="card-container">
+          <!-- Card 1 -->
+          <div class="card" data-aos="flip-left" onclick="openModal(1)">
+            <img src="images/basketball.jpg" alt="Basketball" />
+            <h3>Basketball</h3>
+            <p>
+              Basket bukan sekadar hobi, tapi passion yang mengalir di setiap
+              dribble dan tembakan...
+            </p>
+            <span class="lihat">Lihat selengkapnya</span>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card" data-aos="flip-up" onclick="openModal(2)">
+            <img src="images/coding.jpg" alt="Coding" />
+            <h3>Coding</h3>
+            <p>
+              Coding adalah seni menulis solusi dengan bahasa yang dipahami
+              mesin. Setiap baris kode adalah puzzle yang menantang logika dan
+              kreativitas....
+            </p>
+            <span class="lihat">Lihat selengkapnya</span>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card" data-aos="flip-right" onclick="openModal(3)">
+            <img src="images/mancing.jpg" alt="Mancing" />
+            <h3>Mancing</h3>
+            <p>
+              Mancing bukan hanya tentang menangkap ikan, tapi tentang menemukan
+              ketenangan di tengah hiruk pikuk kehidupan....
+            </p>
+            <span class="lihat">Lihat selengkapnya</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modal untuk detail hobi -->
+      <div id="modal" class="modal">
+        <div class="modal-content" data-aos="zoom-in">
+          <!-- Tombol close modal -->
+          <span class="close" onclick="closeModal()">&times;</span>
+          <img id="modal-img" src="" alt="Detail Gambar" />
+          <h3 id="modal-title"></h3>
+          <p id="modal-desc"></p>
+        </div>
+      </div>
+
+      <!-- Bagian Kontak -->
+      <section id="kontak" data-aos="fade-up">
+        <h2>Kontak 📩</h2>
+        <p>Silakan isi form untuk menghubungi kami:</p>
+        <!-- Form kontak -->
+        <form id="contactForm">
+          <input type="text" id="nama" placeholder="Nama" required />
+          <input type="email" id="email" placeholder="Email" required />
+          <textarea id="pesan" placeholder="Pesan..." required></textarea>
+          <button type="submit">Kirim</button>
+        </form>
+
+        <!-- Sosial media -->
+        <div class="social-links">
+          <a href="https://github.com" target="_blank"
+            ><i class="fab fa-github"></i
+          ></a>
+          <a href="https://instagram.com/vinnn56_" target="_blank"
+            ><i class="fab fa-instagram"></i
+          ></a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Mini Portofolio - Dibuat oleh Kevin Dwi Yulianto</p>
+    </footer>
+
+    <!-- Script utama -->
+    <script src="script.js"></script>
+
+    <!-- AOS JS untuk animasi -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 1200, // durasi animasi 1.2 detik
+        once: false, // animasi berjalan setiap kali muncul
+        mirror: true, // animasi juga aktif saat scroll ke atas
+        easing: "ease-in-out", // efek transisi halus
+      });
+    </script>
+  </body>
+</html>
